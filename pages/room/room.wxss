@@ -1,0 +1,230 @@
+/* pages/room/room.wxss */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 70rpx 48rpx calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(170deg, #faf3e6 0%, #f2e4ca 55%, #ecdab9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== 房间号 ===== */
+.room-head {
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+.label {
+  font-size: 26rpx;
+  color: #a9895a;
+  letter-spacing: 2rpx;
+}
+.room-id {
+  font-size: 76rpx;
+  font-weight: 700;
+  color: #5a4320;
+  letter-spacing: 14rpx;
+  /* 抵消字母间距造成的右侧偏移，保持视觉居中 */
+  text-indent: 14rpx;
+  margin: 12rpx 0 18rpx;
+}
+.copy {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #c8864b;
+  background: #fffdf8;
+  border: 2rpx solid #e3c68d;
+  border-radius: 32rpx;
+  padding: 8rpx 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(150, 110, 40, 0.1);
+}
+
+/* ===== 状态 ===== */
+.status-text {
+  font-size: 28rpx;
+  color: #8a6a34;
+  background: #fdf3df;
+  border-radius: 30rpx;
+  padding: 10rpx 32rpx;
+  margin: 36rpx 0 44rpx;
+}
+
+/* ===== 座位区 ===== */
+.seats {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  background: #fffdf8;
+  border-radius: 28rpx;
+  padding: 50rpx 20rpx;
+  box-shadow: 0 16rpx 40rpx rgba(150, 110, 40, 0.14);
+}
+.seat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: #f4e8d0;
+  border: 4rpx solid #e9d4a8;
+  box-shadow: 0 6rpx 16rpx rgba(150, 110, 40, 0.14);
+}
+.avatar.offline {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.avatar.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  color: #cdb78c;
+  background: #faf3e4;
+  border-style: dashed;
+  box-shadow: none;
+}
+.nick {
+  font-size: 28rpx;
+  color: #5a4320;
+  font-weight: 500;
+  margin-top: 18rpx;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nick.muted { color: #b6a079; }
+.tag {
+  font-size: 22rpx;
+  color: #9a6f30;
+  background: #f4e8d0;
+  border-radius: 20rpx;
+  padding: 4rpx 20rpx;
+  margin-top: 12rpx;
+}
+.tag.owner {
+  color: #fff;
+  background: linear-gradient(135deg, #d79b55, #c8864b);
+}
+.tag.placeholder {
+  color: #c3ad84;
+  background: #f6efe0;
+}
+
+/* ===== 在线状态 ===== */
+.online-dot {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  margin-top: 14rpx;
+}
+.dot-ico {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  background: currentColor;
+}
+.online-dot.on { color: #4a9d5b; }
+.online-dot.off { color: #bca07f; }
+
+/* ===== VS ===== */
+.vs {
+  flex-shrink: 0;
+  align-self: center;
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-style: italic;
+  color: #c8864b;
+  font-weight: 700;
+  border-radius: 50%;
+  background: #f9efda;
+  box-shadow: inset 0 0 0 2rpx #ead9b8;
+}
+
+/* ===== 操作按钮 ===== */
+.actions {
+  width: 100%;
+  margin-top: 64rpx;
+}
+.btn {
+  box-sizing: border-box;
+  width: 100%;
+  height: 98rpx;
+  line-height: 98rpx;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  letter-spacing: 2rpx;
+  margin: 0 0 24rpx;
+  padding: 0;
+  text-align: center;
+}
+.btn::after { border: none; }
+.btn:last-child { margin-bottom: 0; }
+.btn-primary {
+  background: linear-gradient(135deg, #e0a862 0%, #c8864b 55%, #b9733a 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 12rpx 26rpx rgba(185, 115, 58, 0.38);
+}
+.btn-primary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(185, 115, 58, 0.3);
+}
+.btn-ghost {
+  background: #fffdf8;
+  color: #b9733a;
+  font-weight: 600;
+  border: 2rpx solid #e3c68d;
+  box-shadow: 0 6rpx 16rpx rgba(150, 110, 40, 0.12);
+}
+.btn-ghost:active {
+  background: #faf2e2;
+}
+.btn-ico {
+  display: inline-block;
+  width: 34rpx;
+  height: 34rpx;
+  margin-right: 14rpx;
+  vertical-align: -4rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  position: relative;
+}
+.btn-ico::before,
+.btn-ico::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 2rpx;
+}
+.btn-ico::before {
+  width: 16rpx;
+  height: 4rpx;
+  top: 15rpx;
+  left: 9rpx;
+}
+.btn-ico::after {
+  width: 4rpx;
+  height: 16rpx;
+  top: 9rpx;
+  left: 15rpx;
+}
+
+/* ===== 提示 ===== */
+.hint {
+  font-size: 24rpx;
+  color: #b6a079;
+  text-align: center;
+  margin-top: 28rpx;
+  line-height: 36rpx;
+}

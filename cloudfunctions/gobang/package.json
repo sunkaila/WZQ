@@ -1,0 +1,9 @@
+{
+  "name": "gobang",
+  "version": "1.0.0",
+  "description": "好友五子棋服务端云函数：房间、对局、落子校验与同步",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

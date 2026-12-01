@@ -1,0 +1,53 @@
+<!--pages/room/room.wxml-->
+<view class="page">
+  <view class="room-head">
+    <view class="label">房间号</view>
+    <view class="room-id">{{roomId}}</view>
+    <view class="copy" bindtap="onCopy">复制房间号</view>
+  </view>
+
+  <view class="status-text">{{statusText}}</view>
+
+  <view class="seats">
+    <!-- 房主 -->
+    <view class="seat">
+      <image class="avatar {{seats[0].online ? '' : 'offline'}}" src="{{seats[0].avatarUrl || defaultAvatar}}" mode="aspectFill" />
+      <view class="nick">{{seats[0].nickname || '房主'}}</view>
+      <view class="tag owner">房主</view>
+      <view class="online-dot {{seats[0].online ? 'on' : 'off'}}">
+        <text class="dot-ico"></text>{{seats[0].online ? '在线' : '离线'}}
+      </view>
+    </view>
+
+    <view class="vs">VS</view>
+
+    <!-- 对手 -->
+    <view class="seat">
+      <block wx:if="{{seats[1]}}">
+        <image class="avatar {{seats[1].online ? '' : 'offline'}}" src="{{seats[1].avatarUrl || defaultAvatar}}" mode="aspectFill" />
+        <view class="nick">{{seats[1].nickname || '玩家'}}</view>
+        <view class="tag">玩家</view>
+        <view class="online-dot {{seats[1].online ? 'on' : 'off'}}">
+          <text class="dot-ico"></text>{{seats[1].online ? '在线' : '离线'}}
+        </view>
+      </block>
+      <block wx:else>
+        <view class="avatar empty">+</view>
+        <view class="nick muted">等待加入</view>
+        <view class="tag placeholder">空位</view>
+        <view class="online-dot off">
+          <text class="dot-ico"></text>待加入
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-primary" open-type="share">
+      <text class="btn-ico"></text>邀请微信好友
+    </button>
+    <button class="btn btn-ghost" bindtap="onLeave">退出房间</button>
+  </view>
+
+  <view class="hint">分享卡片包含房间号，好友点击即可直接进入</view>
+</view>

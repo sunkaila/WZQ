@@ -1,0 +1,224 @@
+/* pages/index/index.wxss */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 100rpx 48rpx calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(170deg, #faf3e6 0%, #f2e4ca 55%, #ecdab9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== 头部 ===== */
+.header {
+  text-align: center;
+  margin-bottom: 70rpx;
+}
+.logo-wrap {
+  width: 168rpx;
+  height: 168rpx;
+  margin: 0 auto 28rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fff8ec 0%, #f6e6c6 100%);
+  box-shadow: 0 12rpx 30rpx rgba(150, 110, 40, 0.22),
+              inset 0 2rpx 6rpx rgba(255, 255, 255, 0.9);
+}
+.logo {
+  font-size: 96rpx;
+  line-height: 1;
+  color: #8a5a1f;
+}
+.title {
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #5a4320;
+  letter-spacing: 4rpx;
+}
+.subtitle {
+  font-size: 26rpx;
+  color: #a9895a;
+  margin-top: 14rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fffdf8;
+  border-radius: 28rpx;
+  padding: 48rpx 40rpx;
+  box-shadow: 0 16rpx 40rpx rgba(150, 110, 40, 0.14);
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  box-sizing: border-box;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.btn::after { border: none; }
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, #d79b55 0%, #c8864b 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(200, 145, 75, 0.35);
+}
+.btn-primary[disabled] {
+  background: #e0c59a;
+  color: #fff8ec;
+  box-shadow: none;
+}
+.btn-ghost {
+  width: 140rpx;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #e7cf9e 0%, #d8b878 100%);
+  color: #7a4e18;
+  font-weight: 600;
+  margin-left: 28rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 70, 0.25);
+}
+.btn-ghost[disabled] {
+  background: #ecdcbe;
+  color: #bca47a;
+  box-shadow: none;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+  color: #bca682;
+  font-size: 24rpx;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, #ead9b8, transparent);
+}
+.divider text { padding: 0 24rpx; }
+
+/* ===== 加入行 ===== */
+.join-row {
+  display: flex;
+  align-items: center;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 96rpx;
+  background: #f8f0e0;
+  border: 2rpx solid #ecdcbe;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #5a4320;
+}
+.input-placeholder {
+  color: #c3ad84;
+  font-size: 28rpx;
+}
+
+/* ===== 玩法说明 ===== */
+.tips {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 56rpx;
+  padding: 0 8rpx;
+}
+.tips-title {
+  font-size: 28rpx;
+  color: #7a5c2a;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #d79b55;
+  line-height: 32rpx;
+}
+.tips-item {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #93744a;
+  line-height: 40rpx;
+  margin-bottom: 20rpx;
+}
+.tips-item:last-child { margin-bottom: 0; }
+.dot {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  margin-right: 18rpx;
+  border-radius: 50%;
+  background: #f4e8d0;
+  color: #c8864b;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* ===== 本地调试区 ===== */
+.debug {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 48rpx;
+  padding: 32rpx;
+  background: #fffdf8;
+  border: 2rpx dashed #d8b878;
+  border-radius: 24rpx;
+}
+.debug-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #8a5a1f;
+  margin-bottom: 24rpx;
+}
+.debug-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.debug-role {
+  font-size: 28rpx;
+  color: #7a5c2a;
+}
+.debug-role-name {
+  font-weight: 700;
+  color: #c8864b;
+}
+.btn-mini {
+  margin: 0;
+  padding: 0 28rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #e7cf9e 0%, #d8b878 100%);
+  color: #7a4e18;
+}
+.btn-mini::after { border: none; }
+.debug-enter {
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}
+.debug-hint {
+  margin-top: 20rpx;
+  font-size: 23rpx;
+  line-height: 36rpx;
+  color: #a9895a;
+}

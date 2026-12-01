@@ -1,0 +1,94 @@
+<!--pages/game/game.wxml-->
+<view class="page">
+  <!-- 本地调试浮条：一键切换当前执棋身份 -->
+  <view class="debug-bar" wx:if="{{debugEnabled}}">
+    <text class="debug-bar-text">调试身份：{{debugNick}}</text>
+    <button class="debug-bar-btn" bindtap="onToggleDebugRole">切换对方</button>
+  </view>
+
+  <!-- 顶部玩家信息 -->
+  <view class="players">
+    <view class="player {{myColor === 1 ? 'me' : ''}}">
+      <view class="stone black"></view>
+      <view class="pinfo">
+        <view class="pnick">{{blackNick}}</view>
+        <view class="ptag">{{myColor === 1 ? '我' : ''}}</view>
+      </view>
+    </view>
+
+    <view class="turn-box {{myTurn ? 'my-turn' : ''}}">
+      <block wx:if="{{gameStatus === 'playing'}}">
+        <view class="turn-stone {{currentTurn === 1 ? 'black' : 'white'}}"></view>
+        <view class="turn-text">{{myTurn ? '轮到你落子' : '等待对方...'}}</view>
+      </block>
+      <block wx:else>
+        <view class="turn-text">{{finishText || '对局结束'}}</view>
+      </block>
+    </view>
+
+    <view class="player right {{myColor === 2 ? 'me' : ''}}">
+      <view class="pinfo">
+        <view class="pnick">{{whiteNick}}</view>
+        <view class="ptag">{{myColor === 2 ? '我' : ''}}</view>
+      </view>
+      <view class="stone white"></view>
+    </view>
+  </view>
+
+  <view class="opponent-status" wx:if="{{!opponentOnline && gameStatus === 'playing'}}">
+    对手已离线，等待重连...
+  </view>
+
+  <!-- 棋盘 -->
+  <view class="board-wrap">
+    <view class="board">
+      <!-- 网格线 -->
+      <view class="grid">
+        <view class="h-line" wx:for="{{size}}" wx:key="*this" wx:for-index="i"
+              style="top: {{(i + 0.5) * 100 / size}}%"></view>
+        <view class="v-line" wx:for="{{size}}" wx:key="*this" wx:for-index="i"
+              style="left: {{(i + 0.5) * 100 / size}}%"></view>
+        <!-- 星位 -->
+        <view class="star" wx:for="{{[3,7,11]}}" wx:key="*this" wx:for-item="sx"
+              wx:for-index="syi"
+              style="left: {{(sx + 0.5) * 100 / size}}%; top: {{([3,7,11][syi] + 0.5) * 100 / size}}%">
+        </view>
+      </view>
+      <!-- 棋子层 -->
+      <view class="stones-layer">
+        <view class="cell" wx:for="{{cells}}" wx:key="index"
+              data-x="{{item.x}}" data-y="{{item.y}}" bindtap="onBoardTap">
+          <view wx:if="{{item.color > 0}}"
+                class="piece {{item.color === 1 ? 'black' : 'white'}} {{item.isLast ? 'last' : ''}}">
+            <view wx:if="{{item.isLast}}" class="last-mark"></view>
+          </view>
+          <view wx:elif="{{item.preview}}"
+                class="piece preview {{myColor === 1 ? 'black' : 'white'}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="actions">
+    <button class="btn btn-ghost" bindtap="onExit">退出房间</button>
+    <button class="btn btn-warn" bindtap="onUndo"
+            loading="{{undoWaiting}}"
+            disabled="{{!canUndo && !undoWaiting}}">悔棋</button>
+    <button class="btn btn-danger" bindtap="onResign"
+            disabled="{{gameStatus !== 'playing'}}">认输</button>
+  </view>
+
+  <!-- 结果弹窗 -->
+  <view class="mask" wx:if="{{showResult}}">
+    <view class="result-card">
+      <view class="result-title">{{resultTitle}}</view>
+      <view class="result-desc">{{resultDesc}}</view>
+      <view class="result-actions">
+        <button class="btn btn-primary" bindtap="onRematch"
+                loading="{{rematchWaiting}}">再来一局</button>
+        <button class="btn btn-ghost" bindtap="onExit">退出房间</button>
+      </view>
+    </view>
+  </view>
+</view>
