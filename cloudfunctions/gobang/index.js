@@ -234,6 +234,15 @@ async function joinRoom(openid, event) {
         lastActiveAt: now
       }
     });
+
+    // 对局结束后双方退出又重新进入房间：不重开新局的话房间会一直停在
+    // finished 态，等待页永远不会跳对局页。这里在两人都回到房间时自动开新局。
+    if (room.roomStatus === ROOM_STATUS.FINISHED) {
+      const latest = await fetchRoom(roomId);
+      const bothBack = latest.playerIds.length === 2 &&
+        latest.playerIds.every(id => (latest.players[id] || {}).online);
+      if (bothBack) await startGame(latest);
+    }
     return ok({ roomId, rejoin: true });
   }
 
@@ -276,6 +285,7 @@ async function startGame(room) {
     data: {
       gameId: addRes._id,
       roomStatus: ROOM_STATUS.PLAYING,
+      rematch: null,
       lastActiveAt: Date.now(),
       expiresAt: Date.now() + PLAYING_TTL
     }

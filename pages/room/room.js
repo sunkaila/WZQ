@@ -71,7 +71,13 @@ Page({
 
     const room = res.room;
     const players = room.players || {};
-    const seats = room.playerIds.map(id => players[id] || {});
+    // finished 房间（上一局结束后重进）：playerIds 仍保留双方，
+    // 只有真正回到房间（online=true，joinRoom/getState 会标记）的玩家才显示在座位上，
+    // 双方都回来后服务端会自动开新局并跳转对局页
+    const seatIds = room.roomStatus === 'finished'
+      ? room.playerIds.filter(id => (players[id] || {}).online)
+      : room.playerIds;
+    const seats = seatIds.map(id => players[id] || {});
     this.setData({
       seats,
       statusText: seats.length >= 2 ? '双方已就绪，正在开始对局...' : '等待好友加入...'
