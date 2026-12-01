@@ -56,7 +56,7 @@
       </view>
       <!-- 棋子层 -->
       <view class="stones-layer">
-        <view class="cell" wx:for="{{cells}}" wx:key="index"
+        <view class="cell" wx:for="{{cells}}" wx:key="id"
               data-x="{{item.x}}" data-y="{{item.y}}" bindtap="onBoardTap">
           <view wx:if="{{item.color > 0}}"
                 class="piece {{item.color === 1 ? 'black' : 'white'}} {{item.isLast ? 'last' : ''}}">
@@ -71,6 +71,7 @@
 
   <!-- 底部操作 -->
   <view class="actions">
+    <button class="btn btn-ghost btn-sound" bindtap="onToggleSound">{{soundOn ? '音效 开' : '音效 关'}}</button>
     <button class="btn btn-ghost" bindtap="onExit">退出房间</button>
     <button class="btn btn-warn" bindtap="onUndo"
             loading="{{undoWaiting}}"

@@ -132,9 +132,10 @@
 
 /* ===== 棋盘 ===== */
 .board-wrap {
-  width: 100%;
+  width: calc(100% + 28rpx);   /* 内容区宽度 + 两侧各扩出的 14rpx */
+  margin: 0 -14rpx;           /* 负边距向外扩展，棋盘比内容区更宽 */
   box-sizing: border-box;
-  padding: 14rpx;
+  padding: 6rpx;
 }
 .board {
   position: relative;
@@ -171,7 +172,7 @@
   display: flex; align-items: center; justify-content: center;
 }
 .piece {
-  width: 80%; height: 80%;
+  width: 88%; height: 88%;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   animation: drop 0.16s ease-out;
@@ -255,6 +256,11 @@
   background: #ead9b6;
   color: #fff;
   box-shadow: none;
+}
+.btn-sound {
+  flex: 0 0 132rpx;
+  font-size: 26rpx;
+  padding: 0 8rpx;
 }
 
 /* ===== 结果弹窗 ===== */

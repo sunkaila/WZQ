@@ -1,6 +1,7 @@
 // pages/game/game.js
 const api = require('../../utils/api');
 const debug = require('../../utils/debug');
+const sound = require('../../utils/sound');
 
 const BOARD_SIZE = 15;
 const POLL_INTERVAL = 2000;   // 轮询间隔（兜底同步）
@@ -26,7 +27,8 @@ Page({
     undoWaiting: false,
     // 调试区
     debugEnabled: debug.ENABLED,
-    debugNick: ''
+    debugNick: '',
+    soundOn: sound.isEnabled()
   },
 
   onLoad(options) {
@@ -45,6 +47,7 @@ Page({
     this._undoModalShown = false;  // 对方悔棋弹窗是否正在显示（防重复弹）
     this._undoReqMoveCount = null; // 发起悔棋时的手数（用于判断是否被同意撤销）
     this._pending = null;    // 待确认的预览落子：{x,y}，再点同一点才真正落子
+    this._lastMoveCount = null; // 上次同步到的手数（用于识别对方落子并播放音效）
     this._refreshing = false;
     this._pollTimer = null;
     this._watcher = null;
@@ -57,15 +60,18 @@ Page({
   onUnload() {
     this._closed = true;
     this.stopSync();
+    sound.pauseBgm();
     // 调试模式下不通知离线，避免切换身份时把虚拟玩家标记为掉线
     if (!debug.ENABLED) api.leaveRoom(this.data.roomId);
   },
 
   onHide() {
     this.stopSync();
+    sound.pauseBgm();
   },
 
   onShow() {
+    sound.startBgm();
     // 初始化完成（_myOpenid 就绪）后才同步，避免身份未定导致黑白判断错误
     if (this.data.roomId && !this._closed && this._myOpenid) {
       this.refresh(true);
@@ -159,7 +165,7 @@ Page({
   // 状态拉取与应用
   // ------------------------------------------------------------------
   async refresh(showLoading) {
-    if (this._refreshing || this._closed || !this._myOpenid) return;
+    if (this._refreshing || this._placing || this._closed || !this._myOpenid) return;
     this._refreshing = true;
     if (showLoading) wx.showLoading({ title: '同步中...' });
     const res = await api.getState(this.data.roomId);
@@ -179,8 +185,12 @@ Page({
       ((game._id && this._game._id && game._id !== this._game._id) ||
        (game.createdAt && this._game.createdAt && game.createdAt !== this._game.createdAt));
 
+    // 落子请求进行中不接受任何外部状态覆盖（watch/轮询拉到的都是不含本次落子的
+    // 旧快照，若放进来会把乐观更新的棋子闪掉，等请求返回后再以服务端为准）。
+    // 换局（对方点了再来一局）除外。
+    if (this._placing && !isNewGame) return;
+
     // 需求 13.4：客户端只接受版本号更大的状态，旧版本（轮询/乱序响应）不得覆盖新状态。
-    // 落子进行中时也不接受外部覆盖，避免乐观更新被旧响应回滚。
     if (!isNewGame && this._game && !this._placing &&
         typeof game.version === 'number' &&
         typeof this._game.version === 'number' &&
@@ -238,6 +248,15 @@ Page({
     if (this._pending) {
       const occupied = game.board[this._pending.y * BOARD_SIZE + this._pending.x] !== 0;
       if (!myTurn || occupied) this._pending = null;
+    }
+
+    // 对方落子到达时播放落子音（己方落子的音效在点击确认时已播放）
+    if (typeof game.moveCount === 'number') {
+      if (this._lastMoveCount != null && game.moveCount > this._lastMoveCount &&
+          game.lastMove && game.lastMove.color !== myColor) {
+        sound.playMove();
+      }
+      this._lastMoveCount = game.moveCount;
     }
 
     this.setData({
@@ -305,7 +324,7 @@ Page({
         const color = game.board[y * size + x] || 0;
         const isLast = !!(game.lastMove && game.lastMove.x === x && game.lastMove.y === y);
         const preview = !!(pending && pending.x === x && pending.y === y && color === 0);
-        cells.push({ x, y, color, isLast, preview, star: this.isStar(x, y) });
+        cells.push({ id: y * size + x, x, y, color, isLast, preview, star: this.isStar(x, y) });
       }
     }
     this.setData({ cells });
@@ -352,6 +371,7 @@ Page({
       lastMove: { x, y, color: this.data.myColor }
     });
     this.renderBoard(this._game);
+    sound.playMove();
 
     const res = await api.move(this.data.roomId, x, y, game.version);
     this._placing = false;
@@ -371,6 +391,15 @@ Page({
       return;
     }
     this.applyState(this._room, res.game);
+  },
+
+  // ------------------------------------------------------------------
+  // 音效开关
+  // ------------------------------------------------------------------
+  onToggleSound() {
+    const on = sound.toggle();
+    this.setData({ soundOn: on });
+    if (on) sound.startBgm();
   },
 
   // ------------------------------------------------------------------
